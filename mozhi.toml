@@ -1,0 +1,9 @@
+[package]
+name = "random"
+version = "0.1.0"
+description = "Random number and value utilities for Mozhi"
+authors = ["crossberry-in"]
+license = "MIT"
+entry = "src/mod.mz"
+
+[dependencies]
