@@ -1,10 +1,19 @@
 import random from "../src/mod.mz"
 
+# Park-Miller known sequence for seed 12345.
 random.seed(12345)
-let first = random.int(1, 100)
+let first_raw = random.next_int()
+let second_raw = random.next_int()
+if first_raw != 595905495 or second_raw != 1558181227 {
+    echo("FAIL: PRNG state does not advance correctly")
+} else {
+    echo("PASS: PRNG state advances")
+}
+
+# Reseeding must reproduce the same first value.
 random.seed(12345)
-let second = random.int(1, 100)
-if first != second {
+let repeated_raw = random.next_int()
+if repeated_raw != first_raw {
     echo("FAIL: seeded sequence is not reproducible")
 } else {
     echo("PASS: seed reproducibility")
@@ -16,6 +25,13 @@ if value < 10 or value > 20 {
     echo("FAIL: integer range")
 } else {
     echo("PASS: integer range")
+}
+
+let decimal = random.float()
+if decimal <= 0 or decimal >= 1 {
+    echo("FAIL: float range")
+} else {
+    echo("PASS: float range")
 }
 
 let values = random.int_array(5, 1, 6)
