@@ -1,30 +1,38 @@
 # Random — Mozhi random value utilities
 # Park-Miller PRNG. Deterministic and NOT cryptographically secure.
+#
+# Keep the state inside a shared array: array mutations (push/pop) are
+# visible across function calls, while rebinding a scalar local is not.
 
-let _state = 1
+let _state = [1]
 
 fn seed(value) {
     let normalized = value % 2147483647
     if normalized <= 0 {
         normalized = normalized + 2147483646
     }
-    _state = normalized
-    return _state
+    _state.pop()
+    _state.push(normalized)
+    return normalized
 }
 
 fn reset_seed() {
-    _state = 1
-    return _state
+    _state.pop()
+    _state.push(1)
+    return 1
 }
 
 fn next_int() {
-    _state = (_state * 48271) % 2147483647
-    return _state
+    let current = _state.pop()
+    let next = (current * 48271) % 2147483647
+    _state.push(next)
+    return next
 }
 
 # Floating-point value in [0.0, 1.0).
+# The decimal divisor forces floating-point division.
 fn float() {
-    return (next_int() - 1) / 2147483646
+    return (next_int() - 1) / 2147483646.0
 }
 
 # Integer in the inclusive range [min, max].
