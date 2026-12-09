@@ -1,0 +1,35 @@
+import random from "../src/mod.mz"
+
+random.seed(12345)
+let first = random.int(1, 100)
+random.seed(12345)
+let second = random.int(1, 100)
+if first != second {
+    echo("FAIL: seeded sequence is not reproducible")
+} else {
+    echo("PASS: seed reproducibility")
+}
+
+random.seed(7)
+let value = random.int(10, 20)
+if value < 10 or value > 20 {
+    echo("FAIL: integer range")
+} else {
+    echo("PASS: integer range")
+}
+
+let values = random.int_array(5, 1, 6)
+if len(values) != 5 {
+    echo("FAIL: int_array length")
+} else {
+    echo("PASS: int_array length")
+}
+
+let floats = random.float_array(4)
+if len(floats) != 4 {
+    echo("FAIL: float_array length")
+} else {
+    echo("PASS: float_array length")
+}
+
+echo("Random tests completed")
