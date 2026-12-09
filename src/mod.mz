@@ -1,0 +1,67 @@
+# Random — Mozhi random value utilities
+# Park-Miller PRNG. Deterministic and NOT cryptographically secure.
+
+let _state = 1
+
+fn seed(value) {
+    let normalized = value % 2147483647
+    if normalized <= 0 {
+        normalized = normalized + 2147483646
+    }
+    _state = normalized
+    return _state
+}
+
+fn reset_seed() {
+    _state = 1
+    return _state
+}
+
+fn next_int() {
+    _state = (_state * 48271) % 2147483647
+    return _state
+}
+
+# Floating-point value in [0.0, 1.0).
+fn float() {
+    return (next_int() - 1) / 2147483646
+}
+
+# Integer in the inclusive range [min, max].
+fn int(min, max) {
+    if min > max {
+        let swap = min
+        min = max
+        max = swap
+    }
+    let span = max - min + 1
+    return min + (next_int() % span)
+}
+
+fn range(min, max) {
+    return int(min, max)
+}
+
+fn bool() {
+    return (next_int() % 2) == 0
+}
+
+fn int_array(count, min, max) {
+    let result = []
+    let i = 0
+    while i < count {
+        result.push(int(min, max))
+        i = i + 1
+    }
+    return result
+}
+
+fn float_array(count) {
+    let result = []
+    let i = 0
+    while i < count {
+        result.push(float())
+        i = i + 1
+    }
+    return result
+}
